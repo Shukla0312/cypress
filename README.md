@@ -133,6 +133,12 @@ After execution:
 - HTML report: `reports/mochawesome/index.html`
 - artifacts: `reports/mochawesome` and `cypress/screenshots`
 
+### Proof of Successful Run
+
+All specs passing (`15/15`) in Chrome run:
+
+![All specs passed run proof](cypress/fixtures/proof.png)
+
 ## ✨ Developer Experience
 
 This framework is designed for fast onboarding:
