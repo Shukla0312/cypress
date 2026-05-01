@@ -1,6 +1,6 @@
 # Cypress Automation Framework
 
-![CI](https://github.com/your-org/cypress-automation-framework/actions/workflows/test.yml/badge.svg)
+[![CI](https://github.com/Shukla0312/cypress/actions/workflows/test.yml/badge.svg)](https://github.com/Shukla0312/cypress/actions/workflows/test.yml)
 
 ## 🚀 Overview
 
