@@ -3,8 +3,7 @@ const inventoryPage = require('../../../cypress/pages/InventoryPage');
 describe('Search and Product Lookup', () => {
   beforeEach(() => {
     const user = Cypress.env('defaultUser') || { username: 'standard_user', password: 'secret_sauce' };
-    cy.clearCookies();
-    cy.clearLocalStorage();
+    cy.clearAppState();
     cy.login(user.username, user.password);
     cy.url().should('include', '/inventory.html');
   });

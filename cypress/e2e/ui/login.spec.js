@@ -3,8 +3,7 @@ const inventoryPage = require('../../../cypress/pages/InventoryPage');
 
 describe('Login Scenarios', () => {
   beforeEach(() => {
-    cy.clearCookies();
-    cy.clearLocalStorage();
+    cy.clearAppState();
     cy.fixture('users').as('users');
   });
 

@@ -10,8 +10,7 @@ describe('Checkout Flow', () => {
     cy.fixture('checkoutInfo').then((data) => {
       checkoutInfo = data;
     });
-    cy.clearCookies();
-    cy.clearLocalStorage();
+    cy.clearAppState();
     cy.login(user.username, user.password);
     cy.url().should('include', '/inventory.html');
   });

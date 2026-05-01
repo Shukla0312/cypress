@@ -5,8 +5,7 @@ const checkoutPage = require('../../../cypress/pages/CheckoutPage');
 describe('Negative Scenario', () => {
   beforeEach(() => {
     const user = Cypress.env('defaultUser') || { username: 'standard_user', password: 'secret_sauce' };
-    cy.clearCookies();
-    cy.clearLocalStorage();
+    cy.clearAppState();
     cy.login(user.username, user.password);
     cy.url().should('include', '/inventory.html');
   });

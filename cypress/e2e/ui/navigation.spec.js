@@ -4,8 +4,7 @@ const cartPage = require('../../../cypress/pages/CartPage');
 describe('Navigation Flow', () => {
   beforeEach(() => {
     const user = Cypress.env('defaultUser') || { username: 'standard_user', password: 'secret_sauce' };
-    cy.clearCookies();
-    cy.clearLocalStorage();
+    cy.clearAppState();
     cy.login(user.username, user.password);
     cy.url().should('include', '/inventory.html');
   });

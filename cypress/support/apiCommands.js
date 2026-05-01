@@ -25,5 +25,13 @@ Cypress.Commands.add('apiRequest', (options) => {
     url: requestUrl
   });
 
-  return cy.request(requestOptions);
+  return cy.request(requestOptions).then((response) => {
+    return cy.task('log', {
+      category: 'API_RESPONSE',
+      method: requestOptions.method || 'GET',
+      url: requestUrl,
+      status: response.status,
+      durationMs: response.duration
+    }).then(() => response);
+  });
 });

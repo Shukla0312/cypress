@@ -1,5 +1,4 @@
 const loginPage = require('../pages/LoginPage');
-const loginLocators = require('../locators/login');
 
 function executeLogin(username, password) {
   cy.task('log', { category: 'UI', action: 'login', username });
@@ -30,4 +29,12 @@ Cypress.Commands.add('clearAppState', () => {
   cy.clearCookies();
   cy.clearLocalStorage();
   cy.window().then((win) => win.sessionStorage.clear());
+});
+
+Cypress.Commands.add('step', (message, context = {}) => {
+  cy.task('log', {
+    category: 'STEP',
+    message,
+    ...context
+  });
 });

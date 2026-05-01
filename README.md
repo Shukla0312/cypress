@@ -86,7 +86,7 @@ The framework supports a balanced coverage strategy:
 - **E2E flow coverage**: login, cart, checkout, navigation, search
 - **API validation**: schema, CRUD, and backend health checks
 - **Negative scenarios**: invalid checkout, login failure, missing input
-- **Stability focus**: reusable commands, session caching, and robust wait logic
+- **Stability focus**: reusable commands, centralized state reset, and robust wait logic
 
 ## ⚡ CI/CD
 
@@ -142,9 +142,15 @@ This framework is designed for fast onboarding:
 - environment configuration
 - consistent reporting and logging
 
+## 🧾 Logging Strategy
+
+- Step-level logs via `cy.step(...)` for scenario traceability.
+- API request and response logs via `cy.apiRequest(...)` with method, URL, status, and duration.
+- Structured logs are routed through Cypress `task('log', ...)` for readable CI output.
+
 ## 📌 Notes
 
 - Keep UI selectors in `cypress/locators`.
 - Keep test logic in `cypress/e2e` and UI interaction in `cypress/pages`.
-- Use `cy.login(...)` for faster stable execution in valid auth flows.
+- Use `cy.clearAppState()` in test setup for consistent UI isolation.
 - Prefer `data-test` / `data-testid` over structural selectors.
