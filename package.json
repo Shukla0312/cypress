@@ -1,0 +1,19 @@
+{
+  "name": "cypress-production-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-grade Cypress automation framework with UI and API tests.",
+  "author": "Rahul Shukla",
+  "scripts": {
+    "cypress:open": "npx cypress open",
+    "cypress:run": "npx cypress run --env config=dev --browser chrome",
+    "cypress:run:staging": "npx cypress run --env config=staging --browser chrome",
+    "cypress:report": "npx cypress run --env config=dev --headed --reporter cypress-mochawesome-reporter",
+    "clean": "rm -rf node_modules reports cypress/videos cypress/screenshots"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^8.0.0",
+    "cypress": "^12.17.0",
+    "cypress-mochawesome-reporter": "^3.8.4"
+  }
+}
