@@ -5,6 +5,8 @@ const path = require('path');
 module.exports = defineConfig({
   reporter: 'cypress-mochawesome-reporter',
   video: false,
+  screenshotOnRunFailure: true,
+  trashAssetsBeforeRuns: true,
   blockHosts: ['*.backtrace.io'],
   reporterOptions: {
     reportDir: 'reports/mochawesome',

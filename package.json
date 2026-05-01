@@ -9,6 +9,8 @@
     "cypress:run": "npx cypress run --env config=dev --browser chrome",
     "cypress:run:staging": "npx cypress run --env config=staging --browser chrome",
     "cypress:report": "npx cypress run --env config=dev --headed --reporter cypress-mochawesome-reporter",
+    "test:ui": "npx cypress run --env config=dev --browser chrome",
+    "test:ci": "npm run cypress:run",
     "clean": "rm -rf node_modules reports cypress/videos cypress/screenshots"
   },
   "devDependencies": {

@@ -19,6 +19,6 @@ describe('Negative Scenario', () => {
     checkoutPage.enterCustomerInformation('Jane', '', '');
     checkoutPage.continue();
 
-    cy.get('[data-test="error"]').should('be.visible').and('contain.text', 'Error: Last Name is required');
+    checkoutPage.getErrorMessage().should('be.visible').and('contain.text', 'Error: Last Name is required');
   });
 });

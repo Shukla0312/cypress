@@ -1,18 +1,15 @@
-name: Cypress Regression
+name: Cypress Test Suite
 
 on:
   push:
-    branches:
-      - main
-      - master
+    branches: [main, master]
   pull_request:
-    branches:
-      - main
-      - master
+    branches: [main, master]
 
 jobs:
   test:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -21,16 +18,27 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: '18'
+          cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Run Cypress tests
+      - name: Verify Cypress binary
+        run: npx cypress verify
+
+      - name: Run UI and API tests
         run: npm run cypress:run
 
-      - name: Upload reports
+      - name: Upload Mochawesome report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: cypress-reports
           path: reports/mochawesome
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots

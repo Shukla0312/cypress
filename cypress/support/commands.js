@@ -1,9 +1,14 @@
 const loginPage = require('../pages/LoginPage');
+const loginLocators = require('../locators/login');
 
-Cypress.Commands.add('login', (username, password) => {
+function executeLogin(username, password) {
   cy.task('log', { category: 'UI', action: 'login', username });
   loginPage.visit();
   loginPage.login(username, password);
+}
+
+Cypress.Commands.add('login', (username, password) => {
+  return executeLogin(username, password);
 });
 
 Cypress.Commands.add('logout', () => {
@@ -13,10 +18,16 @@ Cypress.Commands.add('logout', () => {
 });
 
 Cypress.Commands.add('getByTestId', (testId) => {
-  return cy.get(`[data-test="${testId}"]`);
+  return cy.get(`[data-test="${testId}"], [data-testid="${testId}"]`);
 });
 
 Cypress.Commands.add('waitForStableUI', () => {
   cy.document().its('readyState').should('eq', 'complete');
-  cy.get('body').should('be.visible');
+  cy.get('body', { timeout: 20000 }).should('be.visible');
+});
+
+Cypress.Commands.add('clearAppState', () => {
+  cy.clearCookies();
+  cy.clearLocalStorage();
+  cy.window().then((win) => win.sessionStorage.clear());
 });

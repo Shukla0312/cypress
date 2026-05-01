@@ -21,7 +21,7 @@ describe('Cart Scenarios', () => {
     inventoryPage.addProductToCart('sauce-labs-backpack');
     inventoryPage.openCart();
     cartPage.removeItemByName('Sauce Labs Backpack');
-    cy.get('.cart_item').should('have.length', 0);
-    cy.get('.shopping_cart_badge').should('not.exist');
+    cartPage.getCartItems().should('have.length', 0);
+    cy.get('body').find('.shopping_cart_badge').should('not.exist');
   });
 });

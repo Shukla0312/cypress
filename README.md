@@ -1,24 +1,28 @@
-# Cypress Production-Grade Automation Framework
+# Cypress Automation Framework
 
-This repository contains a production-style Cypress automation framework for UI and API validation.
+![CI](https://github.com/your-org/cypress-automation-framework/actions/workflows/test.yml/badge.svg)
 
-**Author:** Rahul Shukla
+## 🚀 Overview
 
-## Framework Highlights
+This Cypress automation framework is built for production-grade UI and API validation. It is designed to address common automation challenges such as flaky tests, brittle selectors, and hard-to-maintain flows by using a clear page object model, centralized locators, reusable commands, and environment-driven configuration.
 
-- Page Object Model (POM)
-- Test data management using fixtures
-- Multi-environment support via `config/*.json`
-- Custom commands for login, logout, API calls, stable UI waits, and locator helpers
-- UI and API automation coverage
-- Mochawesome reporting with screenshots on failure
-- GitHub Actions CI workflow
-- Structured logging via node task events
-- Browser host blocking for third-party trackers (`*.backtrace.io`) to reduce flaky UI page loads
+## 🧠 Why This Framework
 
-## Project Structure
+This framework is purpose-built for real-world engineering teams:
+- **Cypress** is chosen for its fast feedback loop, native browser automation, and strong ecosystem.
+- **Modular structure** keeps UI and API automation separated while still allowing reusable integration scenarios.
+- **Real-world scenarios** (login, cart, checkout) show end-to-end coverage while supporting negative and stability cases.
+- **CI-friendly design** supports both push and pull-request validation with artifact collection.
+
+## 🏗️ Architecture
+
+The repository is organized for clarity and scalability:
 
 ```
+/config
+  dev.json
+  staging.json
+  prod.json
 /cypress
   /e2e
     /ui
@@ -27,89 +31,120 @@ This repository contains a production-style Cypress automation framework for UI 
   /locators
   /fixtures
   /support
-    commands.js
     apiCommands.js
-/config
+    commands.js
+    e2e.js
 /reports
+/utils
+package.json
+cypress.config.js
+.github/workflows/test.yml
 ```
 
-## Setup
+### Folder purpose
+- `cypress/e2e/ui`: End-to-end UI scenarios built with page objects.
+- `cypress/e2e/api`: API validation suites and integration checks.
+- `cypress/pages`: Page object model implementation for UI flows.
+- `cypress/locators`: Centralized selectors and locator strategy.
+- `cypress/fixtures`: Static test data for reusable scenarios.
+- `cypress/support`: Custom commands, shared utilities, and global Cypress setup.
+- `config`: Environment-specific values for dev, staging, and prod.
+- `reports`: Generated Mochawesome reports, screenshots, and test artifacts.
 
-1. Install dependencies
+## ⚙️ Key Features
+
+- Page Object Model (POM) for clean UI tests
+- UI + API automation in one framework
+- Multi-environment support with `--env config=dev|staging|prod`
+- CI/CD ready with GitHub Actions
+- Reusable custom commands and API helpers
+- Mochawesome HTML reporting and failure screenshots
+- Retry support and no hard-coded waits
+
+## 🎯 Locator Strategy
+
+This framework uses a sustainable locator strategy:
+- Prefer `data-test` or `data-testid` attributes wherever possible
+- Avoid brittle structure-based selectors like deep CSS paths
+- Keep selectors centralized in `cypress/locators`
+- Let page objects expose actions, not raw selectors
+
+Example locator file:
+
+```js
+module.exports = {
+  usernameInput: '[data-test="username"]',
+  passwordInput: '[data-test="password"]',
+  loginButton: '[data-test="login-button"]',
+  errorMessage: '[data-test="error"]'
+};
+```
+
+## 🔁 Test Strategy
+
+The framework supports a balanced coverage strategy:
+- **E2E flow coverage**: login, cart, checkout, navigation, search
+- **API validation**: schema, CRUD, and backend health checks
+- **Negative scenarios**: invalid checkout, login failure, missing input
+- **Stability focus**: reusable commands, session caching, and robust wait logic
+
+## ⚡ CI/CD
+
+GitHub Actions run the test suite on both pushes and pull requests. The workflow:
+- installs dependencies with `npm ci`
+- runs Cypress with the selected environment
+- preserves generated artifacts, reports, and failure screenshots
+
+## ▶️ How to Run
+
+Install dependencies:
 
 ```bash
-npm install
+npm ci
 ```
 
-2. Run all tests in development mode (headless)
-
-```bash
-npm run cypress:run
-```
-
-3. Run all tests in headed Chrome (recommended for local stability)
-
-```bash
-npx cypress run --env config=dev --headed --browser chrome
-```
-
-4. Run a specific environment
-
-```bash
-npx cypress run --env config=staging
-```
-
-5. Open interactive Cypress runner
+Open Cypress locally:
 
 ```bash
 npm run cypress:open
 ```
 
-## Current Test Strategy
-
-- UI specs use fresh authentication in `beforeEach`.
-- Each UI test starts from a clean browser state:
-  - `cy.clearCookies()`
-  - `cy.clearLocalStorage()`
-  - `cy.login(...)`
-- `LoginPage.visit()` uses retry-enabled `cy.visit('/')` with a higher visit timeout for better multi-spec reliability.
-
-## Reports
-
-After execution, Mochawesome reports are written to:
-
-- `reports/mochawesome`
-
-## Custom Commands
-
-- `cy.login(username, password)`
-- `cy.logout()`
-- `cy.apiRequest(options)`
-- `cy.getByTestId(testId)`
-- `cy.waitForStableUI()`
-
-## CI/CD
-
-The workflow is configured in `.github/workflows/cypress.yml` and runs Cypress tests on push and pull requests.
-
-## Execution Examples
+Run all tests in dev mode:
 
 ```bash
-npx cypress run --env config=dev
-npx cypress run --env config=staging
-npx cypress run --env config=dev --headed --browser chrome
-npx cypress run --env config=dev --spec "cypress/e2e/ui/cart.spec.js,cypress/e2e/ui/checkout.spec.js" --headed --browser chrome
-npx cypress open
+npm run cypress:run
 ```
 
-## Latest Execution Proof
+Run staging tests:
 
-All specs passing in headed Chrome:
+```bash
+npm run cypress:run:staging
+```
 
-![All specs passed run proof](/Users/rahul/.cursor/projects/Users-rahul-Desktop-Projects-cypress/assets/Screenshot_2026-05-01_at_10.33.11_PM-cdc7b34e-6d6f-4226-bea4-011726391c7e.png)
+Run a single spec:
 
-## Notes
+```bash
+npx cypress run --env config=dev --spec "cypress/e2e/ui/checkout.spec.js"
+```
 
-- Use `config/*.json` to manage environment-specific values.
-- Keep tests clean with page objects and locators.
-- Avoid hard-coded selectors in test files. Use page object methods instead.
+## ✅ Reporting
+
+After execution:
+- HTML report: `reports/mochawesome/index.html`
+- artifacts: `reports/mochawesome` and `cypress/screenshots`
+
+## ✨ Developer Experience
+
+This framework is designed for fast onboarding:
+- reusable page object methods
+- centralized locators
+- shared command library
+- environment configuration
+- consistent reporting and logging
+
+## 📌 Notes
+
+- Keep UI selectors in `cypress/locators`.
+- Keep test logic in `cypress/e2e` and UI interaction in `cypress/pages`.
+- Use `cy.login(...)` for faster stable execution in valid auth flows.
+- Prefer `data-test` / `data-testid` over structural selectors.

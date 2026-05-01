@@ -22,6 +22,10 @@ class CheckoutPage {
   getSuccessMessage() {
     return cy.get(checkoutLocators.successMessage);
   }
+
+  getErrorMessage() {
+    return cy.get(checkoutLocators.errorMessage);
+  }
 }
 
 module.exports = new CheckoutPage();
